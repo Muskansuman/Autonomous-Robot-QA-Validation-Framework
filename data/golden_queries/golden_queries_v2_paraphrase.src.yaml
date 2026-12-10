@@ -1,0 +1,54 @@
+# Golden query set v2 - paraphrase extension.
+#
+# Why: the v1 set (110 queries) saturated - all retrieval configurations scored
+# nDCG@5 ~0.94-0.96 on the held-out split, because many v1 queries reuse the
+# documentation's own wording. These 44 queries were written afterwards,
+# without inspecting per-query results, to describe the same problems the way an
+# operator would (symptoms, everyday words, no alarm codes or section titles),
+# deliberately avoiding the distinctive terms of the target section where natural.
+# They are reported as a separate slice (query_set = paraphrase).
+queries:
+- {id: p001, q: "my router suddenly has only one of its two power inputs working", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#hardware-alarms/nx-alm-1001-power-supply-failure: 2}}
+- {id: p002, q: "box is running hot, the room aircon failed", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#hardware-alarms/nx-alm-1003-chassis-over-temperature: 2}}
+- {id: p003, q: "a cheap optic from another vendor shows a warning", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#interface-alarms/nx-alm-2045-transceiver-unsupported: 2}}
+- {id: p004, q: "upstream provider sent us a whole internet table by mistake and the session dropped", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#routing-alarms/nx-alm-3012-bgp-maximum-prefix-exceeded: 2, nx500-syslog#routing-protocol-messages/bgp-3-notification: 1}}
+- {id: p005, q: "router clock is wrong and log timestamps do not line up", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#system-alarms/nx-alm-4004-ntp-synchronization-lost: 2, nx500-syslog#system-messages/ntp-4-unsync: 2, nx500-monitoring#syslog/remote-logging: 1}}
+- {id: p006, q: "https management page stopped working after the device cert ran out", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#system-alarms/nx-alm-4005-certificate-expiring: 2}}
+- {id: p007, q: "my changes were refused and undone when I tried to save them", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#system-alarms/nx-alm-4003-configuration-commit-failed: 2}}
+- {id: p008, q: "port keeps going up and down every few seconds", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#interface-alarms/nx-alm-2042-interface-flapping: 2, nx500-syslog#interface-messages/link-3-updown: 1}}
+- {id: p009, q: "hardware route memory is almost full", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#routing-alarms/nx-alm-3020-routing-table-near-capacity: 2}}
+- {id: p010, q: "a process seems to be slowly eating all the RAM", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#system-alarms/nx-alm-4002-memory-utilization-high: 2, nx500-syslog#system-messages/sys-2-mallocfail: 1}}
+- {id: p011, q: "after a failover some recent changes were missing on the other supervisor", cat: alarm, form: nl, diff: hard, rel: {nx500-alarms#high-availability-alarms/nx-alm-5002-configuration-not-synchronized: 2, nx500-ha#supervisor-redundancy/stateful-switchover: 1}}
+- {id: p012, q: "speed tests are great at night but terrible during office hours", cat: troubleshooting, form: nl, diff: hard, rel: {TSG:packet-loss/output-drops-and-congestion: 2, TSG:packet-loss/intermittent-packet-loss: 2, TSG:latency-and-jitter/high-latency: 1}}
+- {id: p013, q: "one side of the cable was hard set to 100 full and the other left on auto", cat: troubleshooting, form: nl, diff: hard, rel: {TSG:packet-loss/duplex-mismatch: 2, nx500-syslog#interface-messages/eth-4-duplex-mismatch: 1}}
+- {id: p014, q: "frames arriving corrupted, suspect a bad patch lead", cat: troubleshooting, form: nl, diff: hard, rel: {TSG:packet-loss/crc-errors: 2, nx500-alarms#interface-alarms/nx-alm-2043-high-crc-error-rate: 2, nx500-syslog#interface-messages/eth-3-rx-fcs-err: 1}}
+- {id: p015, q: "file copies over the site-to-site link hang partway while ping replies fine", cat: troubleshooting, form: nl, diff: hard, rel: {TSG:mtu-problems/path-mtu-and-fragmentation: 2, nx500-vpn#troubleshooting-vpns/tunnel-up-but-no-traffic: 2}}
+- {id: p016, q: "phone conversations sound robotic and break up", cat: troubleshooting, form: nl, diff: hard, rel: {TSG:latency-and-jitter/jitter-for-voice-traffic: 2, nx500-qos#configuring-qos/defining-a-policy: 1, nx500-qos#qos-concepts/classification-and-marking: 1}}
+- {id: p017, q: "brief bursts of loss lasting milliseconds even though the link looks mostly idle", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-tsg-v2.0#packet-loss/microbursts: 2, nx500-monitoring#streaming-telemetry/gnmi-subscriptions: 1}}
+- {id: p018, q: "the router asks who has an address but nobody answers", cat: troubleshooting, form: nl, diff: hard, rel: {TSG:connectivity/arp-resolution-failures: 2}}
+- {id: p019, q: "traffic to a branch office disappears silently, default route points at a dead next hop", cat: troubleshooting, form: nl, diff: hard, rel: {TSG:connectivity/no-route-to-destination: 2}}
+- {id: p020, q: "laptops end up with a weird self-assigned address and no internet", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-dhcp-dns#troubleshooting-dhcp/clients-receive-apipa-addresses: 2}}
+- {id: p021, q: "websites by name fail but typing the numeric address works", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-dhcp-dns#dns-proxy/name-resolution-failures: 2}}
+- {id: p022, q: "visitors on the guest wifi cannot get an address at busy times", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-dhcp-dns#troubleshooting-dhcp/pool-exhaustion: 2}}
+- {id: p023, q: "the two gateway routers both answer for the shared address and users lose connectivity randomly", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-ha#troubleshooting-vrrp/both-routers-are-master: 2}}
+- {id: p024, q: "backup gateway did not take over when the primary lost its internet uplink", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-ha#first-hop-redundancy/interface-tracking: 2, nx500-ha#first-hop-redundancy/how-vrrp-works: 1}}
+- {id: p025, q: "link state routing peers will not become adjacent after I changed the jumbo frame size on one end", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-syslog#routing-protocol-messages/ospf-4-mtu-mismatch: 2, nx500-ospf#ospf-concepts/neighbor-states: 1, nx500-ospf#troubleshooting-ospf/neighbor-not-forming: 1}}
+- {id: p026, q: "external peering keeps trying to connect but never opens, we peer from a loopback", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-bgp#troubleshooting-bgp/session-stuck-in-active-or-idle: 2}}
+- {id: p027, q: "site to site encryption tunnel never comes up, the two ends cannot agree on algorithms", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-vpn#troubleshooting-vpns/tunnel-does-not-establish: 2}}
+- {id: p028, q: "a PC on the phone network cannot reach anything beyond its own segment", cat: troubleshooting, form: nl, diff: hard, rel: {nx300-vlan#troubleshooting-vlans/host-cannot-reach-its-gateway: 2}}
+- {id: p029, q: "someone plugged a small switch under their desk and the whole topology reconverged", cat: troubleshooting, form: nl, diff: hard, rel: {nx300-vlan#troubleshooting-vlans/spanning-tree-blocking: 2}}
+- {id: p030, q: "signal coming through the glass is too weak", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-optics#digital-optical-monitoring/interpreting-receive-power: 2, nx500-alarms#interface-alarms/nx-alm-2044-optical-receive-power-low: 2, nx500-syslog#interface-messages/optic-4-rx-power-low: 1}}
+- {id: p031, q: "management server polling every few seconds is making the box sluggish", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-monitoring#snmp/polling-interval-and-cpu-load: 2, nx500-alarms#system-alarms/nx-alm-4001-cpu-utilization-high: 1}}
+- {id: p032, q: "a flood aimed at the router itself made routing neighbours drop", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-security#control-plane-policing/protecting-the-cpu: 2}}
+- {id: p033, q: "someone is guessing passwords against the remote login", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-syslog#security-messages/ssh-4-auth-failed: 2, nx500-security#management-plane-protection/restricting-ssh-access: 2}}
+- {id: p034, q: "encrypted packets rejected as out of window after we enabled prioritisation", cat: error_message, form: nl, diff: hard, rel: {nx500-syslog#security-messages/ipsec-3-replay: 2}}
+- {id: p035, q: "how do I move the box to the new software release without a long outage when there are two control cards", cat: procedure, form: nl, diff: hard, rel: {nx500-upgrade#upgrade-steps/high-availability-pair: 2}}
+- {id: p036, q: "the new release broke something, how do I go back", cat: procedure, form: nl, diff: hard, rel: {nx500-upgrade#rollback/reverting-to-the-previous-image: 2}}
+- {id: p037, q: "device is stuck at boot and shows nothing after loading new code", cat: procedure, form: nl, diff: hard, rel: {nx500-upgrade#rollback/upgrade-failure-recovery: 2}}
+- {id: p038, q: "how far can a single-mode run go before the signal margin is gone", cat: procedure, form: nl, diff: hard, rel: {nx500-optics#fibre-hygiene/calculating-a-link-budget: 2, nx500-optics#transceiver-types/sfp-sfp28-and-qsfp28: 1}}
+- {id: p039, q: "protect phone traffic on the internet link during congestion", cat: configuration, form: nl, diff: hard, rel: {nx500-qos#configuring-qos/defining-a-policy: 2, TSG:latency-and-jitter/jitter-for-voice-traffic: 1, nx500-qos#qos-concepts/queueing-and-scheduling: 1}}
+- {id: p040, q: "our provider throws away anything above the contracted rate, how do we smooth it", cat: configuration, form: nl, diff: hard, rel: {nx500-qos#qos-concepts/policing-versus-shaping: 2}}
+- {id: p041, q: "drop packets whose source address could not have come from that customer port", cat: configuration, form: nl, diff: hard, rel: {nx500-security#unicast-reverse-path-forwarding/anti-spoofing-with-urpf: 2}}
+- {id: p042, q: "make the router hand out addresses to a subnet that lives behind another router", cat: configuration, form: nl, diff: hard, rel: {nx500-dhcp-dns#dhcp-server/dhcp-relay: 2}}
+- {id: p043, q: "make outbound traffic prefer one internet provider over the other", cat: concept, form: nl, diff: hard, rel: {nx500-bgp#bgp-concepts/best-path-selection: 2}}
+- {id: p044, q: "an optic whose drive current keeps creeping up month after month", cat: concept, form: nl, diff: hard, rel: {nx500-optics#digital-optical-monitoring/laser-bias-current: 2}}

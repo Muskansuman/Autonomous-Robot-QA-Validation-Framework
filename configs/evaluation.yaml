@@ -1,0 +1,11 @@
+dataset: data/golden_queries/golden_queries_v2.jsonl
+dataset_version: v2   # v1 (110 direct queries) + 44 paraphrase queries
+k_values: [1, 3, 5, 10]
+primary_k: 5
+regression:
+  baseline: artifacts/evaluation/baseline_metrics.json
+  # Absolute drop allowed before the run fails
+  max_drop:
+    recall@5: 0.03
+    mrr: 0.03
+    ndcg@5: 0.03

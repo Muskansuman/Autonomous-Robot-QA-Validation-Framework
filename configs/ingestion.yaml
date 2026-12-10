@@ -1,0 +1,6 @@
+# Ingestion settings
+source_dir: data/sample_docs
+allowed_extensions: [".pdf", ".html", ".htm", ".md"]
+max_file_bytes: 20000000          # reject files above 20 MB
+min_document_chars: 200           # below this a document is flagged near-empty
+required_metadata: [document_id, title, product, version]

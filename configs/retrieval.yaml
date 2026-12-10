@@ -1,0 +1,27 @@
+embedding:
+  # Preferred: a Sentence Transformers model, e.g. sentence-transformers/all-MiniLM-L6-v2.
+  # Falls back to the locally trained LSA encoder when the model cannot be loaded
+  # (e.g. no access to the model hub).
+  preferred: lsa
+  sentence_transformer_model: sentence-transformers/all-MiniLM-L6-v2
+  lsa:
+    version: lsa-v1
+    dimensions: 192
+    random_state: 42
+vector_store:
+  backend: qdrant_local
+  collection: chunks
+keyword:
+  backend: rank_bm25
+  k1: 1.2
+  b: 0.75
+fusion:
+  method: rrf
+  rrf_k: 60
+candidates_per_retriever: 50
+rerank_candidates: 30
+default_top_k: 5
+query_rewriting:
+  max_variants: 3
+reranker:
+  model_path: artifacts/models/reranker-v1.json

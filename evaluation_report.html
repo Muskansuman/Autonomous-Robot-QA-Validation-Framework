@@ -1,0 +1,1011 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Retrieval Evaluation Report</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1d1d1f;line-height:1.45}
+table{border-collapse:collapse;margin:.5rem 0 1rem;font-size:13px}th,td{border:1px solid #d0d4da;padding:4px 8px;text-align:left}
+th{background:#f2f4f7}code{background:#f2f4f7;padding:1px 4px;border-radius:3px}.charts svg{display:block;margin:1rem 0}</style>
+</head><body><h1>Retrieval Evaluation Report</h1>
+<p>Run: 2026-12-10T14:01:53+00:00 · dataset v2 (sha256 cf5a70ef4f0d, 154 queries: 80 dev / 74 held-out test) · config fingerprint c752b93dfda2
+· index 7ee54a92daa8 (15 documents, 137 chunks) · encoder <code>lsa-v1:d136:14243db7</code> · 2 CPU cores, Python 3.13.18</p>
+<p>All numbers below were measured by <code>scripts/run_evaluation.py</code> on this run. Headline figures are the <strong>held-out test split</strong>; the reranker was trained and the encoder chosen on the dev split only.</p>
+<h2>1. Required retrieval comparison (test split)</h2>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Recall@5</th>
+<th>Precision@5</th>
+<th>MRR@10</th>
+<th>nDCG@5</th>
+<th>Hit@1</th>
+<th>p50 ms</th>
+<th>p95 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>semantic</code></td>
+<td>0.844</td>
+<td>0.251</td>
+<td>0.860</td>
+<td>0.835</td>
+<td>0.824</td>
+<td>3.41</td>
+<td>3.93</td>
+</tr>
+<tr>
+<td><code>keyword_bm25</code></td>
+<td>0.873</td>
+<td>0.257</td>
+<td>0.865</td>
+<td>0.848</td>
+<td>0.824</td>
+<td>0.25</td>
+<td>0.46</td>
+</tr>
+<tr>
+<td><code>hybrid_rrf</code></td>
+<td>0.830</td>
+<td>0.246</td>
+<td>0.857</td>
+<td>0.828</td>
+<td>0.811</td>
+<td>4.08</td>
+<td>4.31</td>
+</tr>
+<tr>
+<td><code>hybrid+rewrite</code></td>
+<td>0.857</td>
+<td>0.254</td>
+<td>0.850</td>
+<td>0.836</td>
+<td>0.797</td>
+<td>4.01</td>
+<td>8.02</td>
+</tr>
+<tr>
+<td><code>hybrid+rerank</code></td>
+<td>0.868</td>
+<td>0.257</td>
+<td>0.866</td>
+<td>0.847</td>
+<td>0.824</td>
+<td>5.25</td>
+<td>5.77</td>
+</tr>
+<tr>
+<td><code>hybrid+rewrite+rerank</code></td>
+<td>0.868</td>
+<td>0.257</td>
+<td>0.866</td>
+<td>0.847</td>
+<td>0.824</td>
+<td>5.62</td>
+<td>9.92</td>
+</tr>
+</tbody>
+</table>
+<p>Precision@5 is bounded by the number of relevant sections per query (test mean 1.58), so its ceiling on this label set is about 0.32.</p>
+<h3>By query set (test split)</h3>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Direct R@5 (n=53)</th>
+<th>Direct nDCG@5</th>
+<th>Paraphrase R@5 (n=21)</th>
+<th>Paraphrase MRR@10</th>
+<th>Paraphrase nDCG@5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>semantic</code></td>
+<td>0.942</td>
+<td>0.950</td>
+<td>0.595</td>
+<td>0.572</td>
+<td>0.546</td>
+</tr>
+<tr>
+<td><code>keyword_bm25</code></td>
+<td>0.945</td>
+<td>0.943</td>
+<td>0.691</td>
+<td>0.608</td>
+<td>0.607</td>
+</tr>
+<tr>
+<td><code>hybrid_rrf</code></td>
+<td>0.932</td>
+<td>0.940</td>
+<td>0.571</td>
+<td>0.579</td>
+<td>0.545</td>
+</tr>
+<tr>
+<td><code>hybrid+rewrite</code></td>
+<td>0.951</td>
+<td>0.942</td>
+<td>0.619</td>
+<td>0.587</td>
+<td>0.569</td>
+</tr>
+<tr>
+<td><code>hybrid+rerank</code></td>
+<td>0.948</td>
+<td>0.954</td>
+<td>0.667</td>
+<td>0.583</td>
+<td>0.578</td>
+</tr>
+<tr>
+<td><code>hybrid+rewrite+rerank</code></td>
+<td>0.948</td>
+<td>0.954</td>
+<td>0.667</td>
+<td>0.583</td>
+<td>0.578</td>
+</tr>
+</tbody>
+</table>
+<h3>Dev split (for reference; used for tuning)</h3>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Recall@5</th>
+<th>MRR@10</th>
+<th>nDCG@5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>semantic</code></td>
+<td>0.854</td>
+<td>0.847</td>
+<td>0.831</td>
+</tr>
+<tr>
+<td><code>keyword_bm25</code></td>
+<td>0.841</td>
+<td>0.841</td>
+<td>0.823</td>
+</tr>
+<tr>
+<td><code>hybrid_rrf</code></td>
+<td>0.848</td>
+<td>0.852</td>
+<td>0.833</td>
+</tr>
+<tr>
+<td><code>hybrid+rewrite</code></td>
+<td>0.841</td>
+<td>0.866</td>
+<td>0.834</td>
+</tr>
+<tr>
+<td><code>hybrid+rerank</code></td>
+<td>0.851</td>
+<td>0.847</td>
+<td>0.828</td>
+</tr>
+<tr>
+<td><code>hybrid+rewrite+rerank</code></td>
+<td>0.851</td>
+<td>0.853</td>
+<td>0.832</td>
+</tr>
+</tbody>
+</table>
+<div class='charts'><svg xmlns="http://www.w3.org/2000/svg" width="760" height="298" font-family="sans-serif" font-size="12" role="img" aria-label="nDCG@5 by configuration (test split)">
+<text x="0" y="16" font-weight="bold" font-size="14">nDCG@5 by configuration (test split)</text>
+<text x="0" y="52.0">semantic</text>
+<rect x="190" y="34" width="475.0" height="12" fill="#2a6fdb"/>
+<text x="669.0" y="44">0.950</text>
+<rect x="190" y="48" width="272.9" height="12" fill="#e07b39"/>
+<text x="466.9" y="58">0.546</text>
+<text x="0" y="90.0">keyword_bm25</text>
+<rect x="190" y="72" width="471.6" height="12" fill="#2a6fdb"/>
+<text x="665.6" y="82">0.943</text>
+<rect x="190" y="86" width="303.6" height="12" fill="#e07b39"/>
+<text x="497.6" y="96">0.607</text>
+<text x="0" y="128.0">hybrid_rrf</text>
+<rect x="190" y="110" width="469.8" height="12" fill="#2a6fdb"/>
+<text x="663.8" y="120">0.940</text>
+<rect x="190" y="124" width="272.7" height="12" fill="#e07b39"/>
+<text x="466.7" y="134">0.545</text>
+<text x="0" y="166.0">hybrid+rewrite</text>
+<rect x="190" y="148" width="470.8" height="12" fill="#2a6fdb"/>
+<text x="664.8" y="158">0.942</text>
+<rect x="190" y="162" width="284.7" height="12" fill="#e07b39"/>
+<text x="478.7" y="172">0.569</text>
+<text x="0" y="204.0">hybrid+rerank</text>
+<rect x="190" y="186" width="477.1" height="12" fill="#2a6fdb"/>
+<text x="671.1" y="196">0.954</text>
+<rect x="190" y="200" width="288.8" height="12" fill="#e07b39"/>
+<text x="482.8" y="210">0.578</text>
+<text x="0" y="242.0">hybrid+rewrite+rerank</text>
+<rect x="190" y="224" width="477.1" height="12" fill="#2a6fdb"/>
+<text x="671.1" y="234">0.954</text>
+<rect x="190" y="238" width="288.8" height="12" fill="#e07b39"/>
+<text x="482.8" y="248">0.578</text>
+<rect x="190" y="268" width="10" height="10" fill="#2a6fdb"/><text x="204" y="277">direct queries</text>
+<rect x="322" y="268" width="10" height="10" fill="#e07b39"/><text x="336" y="277">paraphrase queries</text>
+</svg><svg xmlns="http://www.w3.org/2000/svg" width="760" height="278" font-family="sans-serif" font-size="12" role="img" aria-label="Chunking strategy: nDCG@5 (test split)">
+<text x="0" y="16" font-weight="bold" font-size="14">Chunking strategy: nDCG@5 (test split)</text>
+<text x="0" y="59.0">structure (max 1200 chars, heading context)</text>
+<rect x="190" y="34" width="417.7" height="12" fill="#2a6fdb"/>
+<text x="611.7" y="44">0.835</text>
+<rect x="190" y="48" width="423.9" height="12" fill="#e07b39"/>
+<text x="618.0" y="58">0.848</text>
+<rect x="190" y="62" width="413.9" height="12" fill="#3aa676"/>
+<text x="607.9" y="72">0.828</text>
+<text x="0" y="111.0">structure without heading context</text>
+<rect x="190" y="86" width="377.4" height="12" fill="#2a6fdb"/>
+<text x="571.5" y="96">0.755</text>
+<rect x="190" y="100" width="415.7" height="12" fill="#e07b39"/>
+<text x="609.7" y="110">0.831</text>
+<rect x="190" y="114" width="383.4" height="12" fill="#3aa676"/>
+<text x="577.4" y="124">0.767</text>
+<text x="0" y="163.0">fixed 500 chars / 100 overlap</text>
+<rect x="190" y="138" width="313.4" height="12" fill="#2a6fdb"/>
+<text x="507.4" y="148">0.627</text>
+<rect x="190" y="152" width="335.8" height="12" fill="#e07b39"/>
+<text x="529.8" y="162">0.671</text>
+<rect x="190" y="166" width="314.4" height="12" fill="#3aa676"/>
+<text x="508.4" y="176">0.629</text>
+<text x="0" y="215.0">fixed 800 chars / 200 overlap</text>
+<rect x="190" y="190" width="258.4" height="12" fill="#2a6fdb"/>
+<text x="452.4" y="200">0.517</text>
+<rect x="190" y="204" width="272.1" height="12" fill="#e07b39"/>
+<text x="466.1" y="214">0.544</text>
+<rect x="190" y="218" width="260.4" height="12" fill="#3aa676"/>
+<text x="454.4" y="228">0.521</text>
+<rect x="190" y="248" width="10" height="10" fill="#2a6fdb"/><text x="204" y="257">semantic</text>
+<rect x="280" y="248" width="10" height="10" fill="#e07b39"/><text x="294" y="257">keyword_bm25</text>
+<rect x="398" y="248" width="10" height="10" fill="#3aa676"/><text x="412" y="257">hybrid_rrf</text>
+</svg></div><h2>2. Statistical comparison (paired bootstrap, test split, 5,000 resamples)</h2>
+<table>
+<thead>
+<tr>
+<th>Comparison (A vs B = A minus B)</th>
+<th>Metric</th>
+<th>Mean diff</th>
+<th>95% CI</th>
+<th>Wins/Losses</th>
+<th>CI excludes 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hybrid_rrf vs semantic</td>
+<td>ndcg@5</td>
+<td>-0.0076</td>
+<td>[-0.0223, +0.0038]</td>
+<td>2/5</td>
+<td>no</td>
+</tr>
+<tr>
+<td>hybrid_rrf vs semantic</td>
+<td>recall@5</td>
+<td>-0.0135</td>
+<td>[-0.0338, +0.0000]</td>
+<td>0/2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>hybrid_rrf vs keyword_bm25</td>
+<td>ndcg@5</td>
+<td>-0.0201</td>
+<td>[-0.0446, +0.0024]</td>
+<td>5/9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>hybrid_rrf vs keyword_bm25</td>
+<td>recall@5</td>
+<td>-0.0428</td>
+<td>[-0.0901, -0.0045]</td>
+<td>1/5</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>hybrid+rewrite vs hybrid_rrf</td>
+<td>ndcg@5</td>
+<td>+0.0082</td>
+<td>[-0.0096, +0.0291]</td>
+<td>5/3</td>
+<td>no</td>
+</tr>
+<tr>
+<td>hybrid+rewrite vs hybrid_rrf</td>
+<td>recall@5</td>
+<td>+0.0270</td>
+<td>[+0.0000, +0.0608]</td>
+<td>3/0</td>
+<td>no</td>
+</tr>
+<tr>
+<td>hybrid+rerank vs hybrid_rrf</td>
+<td>ndcg@5</td>
+<td>+0.0196</td>
+<td>[+0.0037, +0.0399]</td>
+<td>9/1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>hybrid+rerank vs hybrid_rrf</td>
+<td>recall@5</td>
+<td>+0.0383</td>
+<td>[+0.0045, +0.0811]</td>
+<td>4/0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>hybrid+rewrite+rerank vs hybrid_rrf</td>
+<td>ndcg@5</td>
+<td>+0.0196</td>
+<td>[+0.0037, +0.0399]</td>
+<td>9/1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>hybrid+rewrite+rerank vs hybrid_rrf</td>
+<td>recall@5</td>
+<td>+0.0383</td>
+<td>[+0.0045, +0.0811]</td>
+<td>4/0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>hybrid+rerank vs keyword_bm25</td>
+<td>ndcg@5</td>
+<td>-0.0005</td>
+<td>[-0.0287, +0.0272]</td>
+<td>9/6</td>
+<td>no</td>
+</tr>
+<tr>
+<td>hybrid+rerank vs keyword_bm25</td>
+<td>recall@5</td>
+<td>-0.0045</td>
+<td>[-0.0495, +0.0405]</td>
+<td>3/3</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Supplementary experiments</h2>
+<h3>Embedding model (dev-split selection)</h3>
+<table>
+<thead>
+<tr>
+<th>Encoder (semantic-only, dev)</th>
+<th>Recall@5</th>
+<th>MRR@10</th>
+<th>nDCG@5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>glove-sif:glove-wiki-gigaword-100@200k+pc:338e355f</code></td>
+<td>0.593</td>
+<td>0.572</td>
+<td>0.552</td>
+</tr>
+<tr>
+<td><code>lsa-v1:d136:14243db7</code></td>
+<td>0.854</td>
+<td>0.847</td>
+<td>0.831</td>
+</tr>
+</tbody>
+</table>
+<p>Chosen: <strong>lsa</strong>. With the alternative encoder on the test split: semantic[glove_sif] nDCG@5 = 0.593, hybrid_rrf[glove_sif] nDCG@5 = 0.762; BM25 with query rewriting: nDCG@5 = 0.841 (paraphrase subset 0.631).</p>
+<h3>Chunking strategy</h3>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Chunks</th>
+<th>Mean chars</th>
+<th>Semantic nDCG@5</th>
+<th>BM25 nDCG@5</th>
+<th>Hybrid nDCG@5</th>
+<th>Hybrid nDCG@5 (all paraphrase)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>structure (max 1200 chars, heading context)</td>
+<td>137</td>
+<td>389.3</td>
+<td>0.835</td>
+<td>0.848</td>
+<td>0.828</td>
+<td>0.578</td>
+</tr>
+<tr>
+<td>structure without heading context</td>
+<td>137</td>
+<td>310.0</td>
+<td>0.755</td>
+<td>0.831</td>
+<td>0.767</td>
+<td>0.578</td>
+</tr>
+<tr>
+<td>fixed 500 chars / 100 overlap</td>
+<td>119</td>
+<td>466.7</td>
+<td>0.627</td>
+<td>0.671</td>
+<td>0.629</td>
+<td>0.460</td>
+</tr>
+<tr>
+<td>fixed 800 chars / 200 overlap</td>
+<td>78</td>
+<td>743.1</td>
+<td>0.517</td>
+<td>0.544</td>
+<td>0.521</td>
+<td>0.351</td>
+</tr>
+</tbody>
+</table>
+<p>Caveat: relevance is labelled per section, and a fixed-size chunk is credited to the single section it overlaps most. A fixed window that straddles two sections gets credit for only one, which biases this comparison toward structure-aware chunking.</p>
+<h3>RRF k sensitivity (hybrid, no rerank)</h3>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>Dev nDCG@5</th>
+<th>Test nDCG@5</th>
+<th>Test Recall@5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.833</td>
+<td>0.828</td>
+<td>0.830</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.833</td>
+<td>0.828</td>
+<td>0.830</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.833</td>
+<td>0.828</td>
+<td>0.830</td>
+</tr>
+<tr>
+<td>60</td>
+<td>0.833</td>
+<td>0.828</td>
+<td>0.830</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.833</td>
+<td>0.828</td>
+<td>0.830</td>
+</tr>
+<tr>
+<td>300</td>
+<td>0.833</td>
+<td>0.828</td>
+<td>0.830</td>
+</tr>
+</tbody>
+</table>
+<p>k = 60 was fixed before evaluation (value from Cormack et al., 2009). Changing k reorders results for some queries (12 of 154 queries change their top-5 order between k = 1 and k = 60), but only among non-relevant results ranked below the relevant ones, so no metric moves on this corpus.</p>
+<h2>4. Evaluation slices (test split, nDCG@5)</h2>
+<p><strong>query_set</strong></p>
+<table>
+<thead>
+<tr>
+<th>query_set</th>
+<th>n</th>
+<th>semantic</th>
+<th>keyword_bm25</th>
+<th>hybrid_rrf</th>
+<th>hybrid+rerank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>direct</td>
+<td>53</td>
+<td>0.950</td>
+<td>0.943</td>
+<td>0.940</td>
+<td>0.954</td>
+</tr>
+<tr>
+<td>paraphrase</td>
+<td>21</td>
+<td>0.546</td>
+<td>0.607</td>
+<td>0.545</td>
+<td>0.578</td>
+</tr>
+</tbody>
+</table>
+<p><strong>category</strong></p>
+<table>
+<thead>
+<tr>
+<th>category</th>
+<th>n</th>
+<th>semantic</th>
+<th>keyword_bm25</th>
+<th>hybrid_rrf</th>
+<th>hybrid+rerank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>alarm</td>
+<td>15</td>
+<td>0.715</td>
+<td>0.701</td>
+<td>0.710</td>
+<td>0.741</td>
+</tr>
+<tr>
+<td>concept</td>
+<td>7</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>configuration</td>
+<td>11</td>
+<td>0.909</td>
+<td>0.933</td>
+<td>0.900</td>
+<td>0.897</td>
+</tr>
+<tr>
+<td>error_message</td>
+<td>7</td>
+<td>0.928</td>
+<td>0.930</td>
+<td>0.928</td>
+<td>0.948</td>
+</tr>
+<tr>
+<td>procedure</td>
+<td>6</td>
+<td>0.822</td>
+<td>0.917</td>
+<td>0.844</td>
+<td>0.844</td>
+</tr>
+<tr>
+<td>troubleshooting</td>
+<td>28</td>
+<td>0.809</td>
+<td>0.819</td>
+<td>0.791</td>
+<td>0.822</td>
+</tr>
+</tbody>
+</table>
+<p><strong>query_form</strong></p>
+<table>
+<thead>
+<tr>
+<th>query_form</th>
+<th>n</th>
+<th>semantic</th>
+<th>keyword_bm25</th>
+<th>hybrid_rrf</th>
+<th>hybrid+rerank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>identifier</td>
+<td>13</td>
+<td>0.953</td>
+<td>0.949</td>
+<td>0.953</td>
+<td>0.953</td>
+</tr>
+<tr>
+<td>natural_language</td>
+<td>61</td>
+<td>0.810</td>
+<td>0.826</td>
+<td>0.801</td>
+<td>0.825</td>
+</tr>
+</tbody>
+</table>
+<p><strong>difficulty</strong></p>
+<table>
+<thead>
+<tr>
+<th>difficulty</th>
+<th>n</th>
+<th>semantic</th>
+<th>keyword_bm25</th>
+<th>hybrid_rrf</th>
+<th>hybrid+rerank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>easy</td>
+<td>26</td>
+<td>0.972</td>
+<td>0.942</td>
+<td>0.958</td>
+<td>0.972</td>
+</tr>
+<tr>
+<td>hard</td>
+<td>27</td>
+<td>0.641</td>
+<td>0.690</td>
+<td>0.632</td>
+<td>0.657</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>21</td>
+<td>0.916</td>
+<td>0.935</td>
+<td>0.918</td>
+<td>0.938</td>
+</tr>
+</tbody>
+</table>
+<p><strong>has_acronym</strong></p>
+<table>
+<thead>
+<tr>
+<th>has_acronym</th>
+<th>n</th>
+<th>semantic</th>
+<th>keyword_bm25</th>
+<th>hybrid_rrf</th>
+<th>hybrid+rerank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no</td>
+<td>51</td>
+<td>0.772</td>
+<td>0.805</td>
+<td>0.775</td>
+<td>0.792</td>
+</tr>
+<tr>
+<td>yes</td>
+<td>23</td>
+<td>0.975</td>
+<td>0.942</td>
+<td>0.945</td>
+<td>0.969</td>
+</tr>
+</tbody>
+</table>
+<p><strong>metadata_filter</strong></p>
+<table>
+<thead>
+<tr>
+<th>metadata_filter</th>
+<th>n</th>
+<th>semantic</th>
+<th>keyword_bm25</th>
+<th>hybrid_rrf</th>
+<th>hybrid+rerank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filtered</td>
+<td>2</td>
+<td>0.623</td>
+<td>0.623</td>
+<td>0.623</td>
+<td>0.657</td>
+</tr>
+<tr>
+<td>unfiltered</td>
+<td>72</td>
+<td>0.841</td>
+<td>0.854</td>
+<td>0.833</td>
+<td>0.853</td>
+</tr>
+</tbody>
+</table>
+<p><strong>product</strong></p>
+<table>
+<thead>
+<tr>
+<th>product</th>
+<th>n</th>
+<th>semantic</th>
+<th>keyword_bm25</th>
+<th>hybrid_rrf</th>
+<th>hybrid+rerank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nx300</td>
+<td>5</td>
+<td>1.000</td>
+<td>0.926</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>nx500</td>
+<td>69</td>
+<td>0.823</td>
+<td>0.842</td>
+<td>0.815</td>
+<td>0.836</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Latency (test split, per stage mean, ms)</h2>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>validation</th>
+<th>rewrite</th>
+<th>embedding</th>
+<th>vector_search</th>
+<th>keyword_search</th>
+<th>fusion</th>
+<th>rerank</th>
+<th>policy_and_packaging</th>
+<th>total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>semantic</code></td>
+<td>0.01</td>
+<td>0.00</td>
+<td>1.43</td>
+<td>1.78</td>
+<td>0.00</td>
+<td>0.01</td>
+<td>0.00</td>
+<td>0.10</td>
+<td>3.36</td>
+</tr>
+<tr>
+<td><code>keyword_bm25</code></td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.18</td>
+<td>0.01</td>
+<td>0.00</td>
+<td>0.06</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td><code>hybrid_rrf</code></td>
+<td>0.01</td>
+<td>0.00</td>
+<td>1.48</td>
+<td>2.04</td>
+<td>0.35</td>
+<td>0.07</td>
+<td>0.00</td>
+<td>0.11</td>
+<td>4.10</td>
+</tr>
+<tr>
+<td><code>hybrid+rewrite</code></td>
+<td>0.00</td>
+<td>0.06</td>
+<td>1.84</td>
+<td>2.49</td>
+<td>0.47</td>
+<td>0.08</td>
+<td>0.00</td>
+<td>0.10</td>
+<td>5.09</td>
+</tr>
+<tr>
+<td><code>hybrid+rerank</code></td>
+<td>0.00</td>
+<td>0.00</td>
+<td>1.45</td>
+<td>1.89</td>
+<td>0.35</td>
+<td>0.06</td>
+<td>1.38</td>
+<td>0.10</td>
+<td>5.26</td>
+</tr>
+<tr>
+<td><code>hybrid+rewrite+rerank</code></td>
+<td>0.00</td>
+<td>0.06</td>
+<td>2.28</td>
+<td>2.32</td>
+<td>0.43</td>
+<td>0.07</td>
+<td>1.28</td>
+<td>0.09</td>
+<td>6.56</td>
+</tr>
+</tbody>
+</table>
+<p>In-process timings on 2 CPU cores for a 137-chunk index, excluding HTTP overhead. They show the relative cost of each stage, not production latency.</p>
+<h2>6. Reranker</h2>
+<p>logistic-regression feature reranker, trained on 80 dev queries (2361 query-candidate pairs, 132 positive). Standardised feature weights:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dense_sim</td>
+<td>1.12</td>
+</tr>
+<tr>
+<td>heading_coverage</td>
+<td>0.495</td>
+</tr>
+<tr>
+<td>inv_rank_dense</td>
+<td>0.422</td>
+</tr>
+<tr>
+<td>log_len</td>
+<td>0.31</td>
+</tr>
+<tr>
+<td>bm25_norm</td>
+<td>0.277</td>
+</tr>
+<tr>
+<td>bigram_coverage</td>
+<td>-0.213</td>
+</tr>
+<tr>
+<td>term_coverage</td>
+<td>0.202</td>
+</tr>
+<tr>
+<td>rrf_norm</td>
+<td>-0.2</td>
+</tr>
+<tr>
+<td>id_exact_match</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>id_in_heading</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>inv_rank_bm25</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>id_query_no_match</td>
+<td>-0.016</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Regression gate</h2>
+<p>Status: <strong>baseline_saved</strong>. Baseline: <code>artifacts/evaluation/baseline_metrics.json</code> (test split). Thresholds: Recall@5, MRR, and nDCG@5 may each drop at most 0.03.</p>
+<h2>8. Index lifecycle verification</h2>
+<p><strong>18/18 operational cases passed</strong> (<code>scripts/lifecycle_demo.py</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>initial build</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>new document added</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>unchanged document reprocessed is skipped</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>duplicate ingestion event is idempotent</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>existing document changed (controlled replacement)</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>older version arriving after newer is rejected</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>corrupt/truncated source is rejected without index changes</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>empty / near-empty document is rejected</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>unsupported file type is rejected</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>duplicate content under a different document_id is rejected</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>embedding service fails: rolled back, previous version still served</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>index write fails after vector upsert: rolled back, previous version still served</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>failure just before activation: rolled back, previous version still served</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>retry after partial failure succeeds</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>garbage-collection failure: orphans invisible, cleaned by gc_orphans</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>document removed and verified non-retrievable</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>deleting an already-deleted document is a no-op</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>concurrent retrieval during 8 updates: no errors, no mixed versions</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Limitations</h2>
+<ul>
+<li>Small, synthetic corpus: 15 documents, 137 chunks, written for this project and describing a fictional product. Absolute scores will not transfer to a real documentation set.</li>
+<li>One author wrote both the documents and the queries, and labelled relevance alone, with no second reviewer. The direct query set reuses documentation vocabulary heavily and saturates (~0.95 nDCG@5).</li>
+<li>The paraphrase set (44 queries) was added after the first run showed saturation. It is reported as its own slice, and its test half has only 21 queries, so confidence intervals are wide.</li>
+<li>No pretrained sentence-transformer or cross-encoder could be downloaded in the build environment. 'Semantic' retrieval is a corpus-fitted LSA model (or pretrained GloVe-SIF), and the reranker is a feature-based logistic regression. Both plug into the same interfaces as a real model.</li>
+<li>One code change came after the first full run: the reranker's identifier features now also read identifiers added by query rewriting. A unit test exposed the gap. Test-split metrics were the same before and after.</li>
+<li>Retrieval metrics measure evidence ranking only. They do not show that any generated answer is correct.</li>
+</ul></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>BGP Configuration Guide for NX-500</title>
+    <meta name="document_id" content="nx500-bgp">
+    <meta name="document_type" content="configuration_guide">
+    <meta name="product" content="nx500">
+    <meta name="version" content="2.0">
+    <meta name="published_at" content="2026-02-10">
+    <meta name="updated_at" content="2026-02-25">
+</head>
+<body>
+<nav>Docs home | Search</nav>
+<main>
+<h1>BGP Configuration Guide for NX-500</h1>
+<h2>BGP Concepts</h2>
+<h3>Path Vector Routing</h3>
+<p>Border Gateway Protocol (BGP) is the path-vector protocol used between autonomous systems. Peers exchange prefixes along with attributes such as AS path, next hop, local preference, MED and communities. External BGP (eBGP) runs between different autonomous systems and internal BGP (iBGP) runs within one.</p>
+<h3>Best Path Selection</h3>
+<p>When several paths exist for a prefix, the router prefers, in order: the highest weight, the highest local preference, locally originated routes, the shortest AS path, the lowest origin type, the lowest MED, eBGP over iBGP, the lowest IGP metric to the next hop, and finally the lowest router ID. Local preference is the usual tool to choose an outbound exit; AS path prepending influences inbound traffic.</p>
+<h2>Configuring Peers</h2>
+<h3>eBGP Neighbor</h3>
+<pre><code>router bgp 65010
+ neighbor 203.0.113.1 remote-as 64500
+ neighbor 203.0.113.1 description ISP-A
+ address-family ipv4 unicast
+  neighbor 203.0.113.1 activate
+  neighbor 203.0.113.1 prefix-list ISP-A-IN in
+  neighbor 203.0.113.1 maximum-prefix 950000 90 restart 15
+</code></pre>
+<p>Always apply inbound and outbound filters to eBGP peers. Without an outbound filter a multi-homed site can accidentally become a transit network.</p>
+<h3>iBGP and Route Reflectors</h3>
+<p>iBGP does not change the next hop by default and requires a full mesh of sessions. Use route reflectors to avoid the full mesh in larger networks. Configure <code>next-hop-self</code> on border routers so that internal peers can reach the external next hop.</p>
+<h3>Hold and Keepalive Timers</h3>
+<p>The default keepalive is 60 seconds and the hold time is 180 seconds. The negotiated hold time is the lower of the two values offered. Lower timers detect failure faster but risk session resets during CPU spikes; prefer BFD for fast failure detection.</p>
+<h2>Troubleshooting BGP</h2>
+<h3>Session Stuck in Active or Idle</h3>
+<p>A session in Active is trying to open a TCP connection and failing. Check reachability to the peer address, the update source if peering from a loopback, eBGP multihop when peers are not directly connected, and any access list that blocks TCP port 179. A session in Idle with a reason of maximum prefixes will stay down until the restart interval expires or it is cleared manually.</p>
+<h3>Prefixes Not Advertised</h3>
+<p>If a prefix is not advertised, confirm that it exists in the routing table exactly as specified in the network statement, that the outbound prefix list permits it, and that it is the best path. Use <code>show bgp neighbor &lt;address&gt; advertised-routes</code> to see what was actually sent.</p>
+<h3>Route Flapping and Dampening</h3>
+<p>Route flap dampening assigns a penalty each time a prefix withdraws and is re-advertised. When the penalty exceeds the suppress limit the prefix is not used until it decays below the reuse limit. Dampening can delay recovery after a legitimate outage, so it is disabled by default.</p>
+</main>
+<footer>Sample corpus - CC0</footer>
+</body>
+</html>

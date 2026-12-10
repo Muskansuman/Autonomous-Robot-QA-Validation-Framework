@@ -1,0 +1,37 @@
+{
+  "saved_at": "2026-12-10T14:01:53+00:00",
+  "dataset_sha256_12": "cf5a70ef4f0d",
+  "split": "test",
+  "metrics": {
+    "semantic": {
+      "recall@5": 0.8435,
+      "mrr@10": 0.8595,
+      "ndcg@5": 0.8354
+    },
+    "keyword_bm25": {
+      "recall@5": 0.8727,
+      "mrr@10": 0.8651,
+      "ndcg@5": 0.8479
+    },
+    "hybrid_rrf": {
+      "recall@5": 0.83,
+      "mrr@10": 0.857,
+      "ndcg@5": 0.8277
+    },
+    "hybrid+rewrite": {
+      "recall@5": 0.857,
+      "mrr@10": 0.8502,
+      "ndcg@5": 0.8359
+    },
+    "hybrid+rerank": {
+      "recall@5": 0.8682,
+      "mrr@10": 0.866,
+      "ndcg@5": 0.8473
+    },
+    "hybrid+rewrite+rerank": {
+      "recall@5": 0.8682,
+      "mrr@10": 0.866,
+      "ndcg@5": 0.8473
+    }
+  }
+}

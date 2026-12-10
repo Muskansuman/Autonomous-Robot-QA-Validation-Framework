@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>NX-500 Alarm Reference</title>
+    <meta name="document_id" content="nx500-alarms">
+    <meta name="document_type" content="alarm_reference">
+    <meta name="product" content="nx500">
+    <meta name="version" content="2.0">
+    <meta name="published_at" content="2026-03-01">
+    <meta name="updated_at" content="2026-03-10">
+</head>
+<body>
+<nav>Docs home | Search</nav>
+<main>
+<h1>NX-500 Alarm Reference</h1>
+<h2>Using This Reference</h2>
+<p>Each alarm has a code in the form NX-ALM-NNNN, a severity, a description, the probable cause and the recommended action. Severities are critical, major, minor and warning. Display active alarms with <code>show alarms active</code> and the alarm history with <code>show alarms history</code>. An alarm clears automatically when the triggering condition is no longer present.</p>
+<h2>Hardware Alarms</h2>
+<h3>NX-ALM-1001 Power Supply Failure</h3>
+<p>Severity: critical. One power supply unit has stopped delivering output. Probable cause: the PSU has failed, the power cord is disconnected, or the input circuit breaker has tripped. Action: check the input power and the PSU status LED, then replace the PSU. The router continues to run on the remaining supply but has no redundancy.</p>
+<h3>NX-ALM-1002 Fan Tray Failure</h3>
+<p>Severity: major. One or more fans in the fan tray are not spinning at the expected speed. Probable cause: a failed fan or an obstruction. Action: inspect for blockage and replace the fan tray, which is hot-swappable. Do not leave the router without a fan tray for more than two minutes.</p>
+<h3>NX-ALM-1003 Chassis Over-Temperature</h3>
+<p>Severity: critical. The inlet temperature sensor has exceeded the high threshold of 55 degrees Celsius. Probable cause: a high ambient temperature, a blocked air intake, or a fan failure. Action: verify the room cooling and the front-to-back airflow. If the temperature reaches the shutdown threshold the router powers off line cards to protect the hardware.</p>
+<h3>NX-ALM-1004 Line Card Removed</h3>
+<p>Severity: major. A line card was removed or stopped responding to the supervisor. Probable cause: physical removal, a seating problem, or a line card fault. Action: reseat the card; if the alarm persists check <code>show platform</code> for a hardware fault code.</p>
+<h2>Interface Alarms</h2>
+<h3>NX-ALM-2041 Interface Link Down</h3>
+<p>Severity: major. An interface that is administratively enabled has lost its physical link. Probable cause: a disconnected cable, a failed transceiver, or a remote port that is disabled. Action: check the cable and the optic, then confirm the remote port state. This alarm is not raised for interfaces that are administratively shut down.</p>
+<h3>NX-ALM-2042 Interface Flapping</h3>
+<p>Severity: minor. An interface changed state more than five times in sixty seconds. Probable cause: a marginal optic, a loose connector, or an autonegotiation failure. Action: check the optical receive power and the error counters. Flap dampening suppresses the interface after repeated flaps to protect the routing protocols.</p>
+<h3>NX-ALM-2043 High CRC Error Rate</h3>
+<p>Severity: minor. The CRC error rate on an interface exceeded 1 error per 10,000 frames over five minutes. Probable cause: a damaged cable, a dirty fibre connector, or a duplex mismatch. Action: clean the fibre, replace the patch lead, and confirm both sides use the same duplex setting.</p>
+<h3>NX-ALM-2044 Optical Receive Power Low</h3>
+<p>Severity: minor. The received optical power on a transceiver is below the low warning threshold. Probable cause: a dirty or damaged fibre, excessive fibre length, a bad splice, or a failing remote laser. Action: clean the connectors at both ends and measure the link loss with a light meter. Compare the reading with the transceiver specification.</p>
+<h3>NX-ALM-2045 Transceiver Unsupported</h3>
+<p>Severity: warning. An inserted transceiver is not on the qualified list. Probable cause: a third-party optic. Action: replace it with a qualified optic. Unsupported optics may work but are not covered by technical support and may report incorrect diagnostics.</p>
+<h2>Routing Alarms</h2>
+<h3>NX-ALM-3010 OSPF Neighbor Down</h3>
+<p>Severity: major. An OSPF adjacency left the FULL state. Probable cause: hello packets are no longer received, the interface went down, an MTU mismatch, or an authentication key mismatch. Action: check the interface, then compare hello and dead intervals, area ID, MTU and authentication on both neighbours.</p>
+<h3>NX-ALM-3011 BGP Session Down</h3>
+<p>Severity: major. A BGP session left the Established state. Probable cause: the TCP session was reset, the hold timer expired, the peer sent a NOTIFICATION, or the maximum-prefix limit was exceeded. Action: run <code>show bgp neighbor &lt;address&gt;</code> and read the last reset reason.</p>
+<h3>NX-ALM-3012 BGP Maximum Prefix Exceeded</h3>
+<p>Severity: major. A peer advertised more prefixes than the configured maximum-prefix limit and the session was torn down. Probable cause: a route leak by the peer or a limit set too low. Action: contact the peer and confirm the expected prefix count before raising the limit. Use the restart interval option so the session recovers automatically.</p>
+<h3>NX-ALM-3020 Routing Table Near Capacity</h3>
+<p>Severity: warning. The forwarding table is above 90 percent of its hardware capacity. Probable cause: a full Internet table on a platform profile that does not reserve enough entries. Action: filter unnecessary prefixes, use a default route, or change the forwarding profile.</p>
+<h2>System Alarms</h2>
+<h3>NX-ALM-4001 CPU Utilization High</h3>
+<p>Severity: minor. Control-plane CPU utilisation has been above 85 percent for five minutes. Probable cause: a routing protocol churn event, a broadcast storm punted to the CPU, or excessive management polling. Action: identify the busy process with <code>show processes cpu sorted</code> and review control-plane policing.</p>
+<h3>NX-ALM-4002 Memory Utilization High</h3>
+<p>Severity: major. Free memory is below 10 percent. Probable cause: a large routing table, a memory leak, or a very large number of sessions. Action: check <code>show memory summary</code> and the top consumers. Plan a maintenance window if a process is leaking memory.</p>
+<h3>NX-ALM-4003 Configuration Commit Failed</h3>
+<p>Severity: warning. A configuration commit was rejected and rolled back. Probable cause: a validation error, a reference to an object that does not exist, or a lock held by another session. Action: review <code>show configuration failed</code> and correct the configuration before committing again.</p>
+<h3>NX-ALM-4004 NTP Synchronization Lost</h3>
+<p>Severity: minor. The system clock is not synchronised to any NTP server. Probable cause: NTP servers are unreachable, an access list blocks UDP port 123, or the authentication key is wrong. Action: run <code>show ntp associations</code>. Unsynchronised clocks break certificate validation and make log correlation difficult.</p>
+<h3>NX-ALM-4005 Certificate Expiring</h3>
+<p>Severity: warning. A device certificate expires within 30 days. Action: renew the certificate before expiry. Expired certificates break HTTPS management access, IPsec tunnels that use certificate authentication, and secure syslog.</p>
+<h2>High Availability Alarms</h2>
+<h3>NX-ALM-5001 VRRP State Change</h3>
+<p>Severity: minor. A VRRP group changed between master and backup. Probable cause: the tracked interface went down, the priority changed, or advertisements from the master were lost. Action: check whether the change was expected. Frequent state changes indicate unstable links between the routers.</p>
+<h3>NX-ALM-5002 Configuration Not Synchronized</h3>
+<p>Severity: major. The standby supervisor configuration differs from the active supervisor. Action: run <code>request ha sync</code> and verify with <code>show ha status</code>. A failover with unsynchronised configuration may lose recent changes.</p>
+</main>
+<footer>Sample corpus - CC0</footer>
+</body>
+</html>

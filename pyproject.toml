@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retrieval-platform"
+version = "1.0.0"
+description = "Technical knowledge retrieval and evaluation platform (hybrid search, reranking, evaluation, index lifecycle)"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+  "fastapi==0.166.0",
+  "uvicorn==0.54.0",
+  "pydantic==2.13.5",
+  "numpy==2.5.3",
+  "scikit-learn==1.9.1",
+  "rank-bm25==0.2.2",
+  "qdrant-client==1.20.0",
+  "pymupdf==2.2",
+  "beautifulsoup4==4.15.0",
+  "markdown-it-py==4.2.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+corpus = ["reportlab==5.0.1", "Markdown==3.11"]
+dev = ["pytest==9.1.1", "httpx==0.29.0"]
+sentence-transformers = ["sentence-transformers>=3.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["slow: builds full indexes"]

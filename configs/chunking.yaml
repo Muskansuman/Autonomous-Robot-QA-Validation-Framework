@@ -1,0 +1,11 @@
+# Chunking strategies. "structure" is the default used by the service.
+default_strategy: structure
+structure:
+  version: structure-v1
+  max_chars: 1200                 # split a section above this size on paragraph boundaries
+  min_chars: 120                  # merge trailing fragments smaller than this
+  include_heading_context: true   # prefix chunk text with "Title > Section > Subsection"
+fixed:
+  version: fixed-v1
+  size_chars: 800
+  overlap_chars: 200

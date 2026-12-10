@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Monitoring with SNMP, Syslog and Telemetry</title>
+    <meta name="document_id" content="nx500-monitoring">
+    <meta name="document_type" content="configuration_guide">
+    <meta name="product" content="nx500">
+    <meta name="version" content="2.0">
+    <meta name="published_at" content="2026-02-22">
+    <meta name="updated_at" content="2026-03-02">
+</head>
+<body>
+<nav>Docs home | Search</nav>
+<main>
+<h1>Monitoring with SNMP, Syslog and Telemetry</h1>
+<h2>SNMP</h2>
+<h3>SNMPv3 Configuration</h3>
+<p>Use SNMPv3 with authentication and privacy (authPriv). SNMPv1 and v2c send community strings in clear text and should be disabled.</p>
+<pre><code>snmp-server group NMS v3 priv
+snmp-server user nms-poller NMS v3 auth sha256 &lt;auth-key&gt; priv aes256 &lt;priv-key&gt;
+snmp-server host 192.0.2.50 version 3 priv nms-poller
+</code></pre>
+<h3>Polling Interval and CPU Load</h3>
+<p>Polling large tables such as the routing table or the ARP table every few seconds can raise control-plane CPU utilisation. Poll interface counters every 60 to 300 seconds and avoid walking the full routing table. Use 64-bit high-capacity counters (ifHCInOctets) on links faster than 100 Mbit/s, because 32-bit counters wrap too quickly.</p>
+<h3>SNMP Traps</h3>
+<p>Traps notify the management station of events such as link down and alarm raise. Traps are sent over UDP and can be lost; informs are acknowledged and retransmitted. Configure trap sources so that the station can identify the device consistently.</p>
+<h2>Syslog</h2>
+<h3>Remote Logging</h3>
+<p>Send logs to at least two remote servers. Set the severity threshold to informational for remote logging and use a consistent source interface. Ensure that timestamps include the time zone and milliseconds, and that the clock is synchronised with NTP.</p>
+<h2>Streaming Telemetry</h2>
+<h3>gNMI Subscriptions</h3>
+<p>Streaming telemetry pushes data from the router instead of polling it. The NX-500 supports gNMI subscriptions over TLS on port 57400. Sample interface counters every 10 seconds to detect microbursts and short-lived loss that five-minute SNMP averages hide.</p>
+<h3>Choosing Between SNMP and Telemetry</h3>
+<p>SNMP is universally supported and suits inventory and slow-changing state. Telemetry provides higher resolution with lower CPU cost per data point and suits capacity planning and fault detection. Many networks use both.</p>
+</main>
+<footer>Sample corpus - CC0</footer>
+</body>
+</html>

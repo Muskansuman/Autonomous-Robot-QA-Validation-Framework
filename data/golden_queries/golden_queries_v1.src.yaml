@@ -1,0 +1,131 @@
+# Golden query set v1 - authored source.
+# Converted to golden_queries_v1.jsonl by scripts/build_golden_set.py.
+#
+# Relevance policy (see docs/evaluation_methodology.md):
+#   grade 2 = section directly answers the query
+#   grade 1 = section gives useful supporting evidence but is not the main answer
+# "TSG:<section>" expands to the same section in both troubleshooting guide versions
+# (v1.2 and v2.0) unless a version filter is set on the query.
+#
+# Fields: id, q (query), cat (category), form (id|nl), diff (easy|medium|hard),
+#         acr (query contains an acronym/abbreviation), rel {section: grade}, filters (optional)
+queries:
+# ------------------------------------------------------------------ alarms (identifier form)
+- {id: q001, q: "NX-ALM-2041", cat: alarm, form: id, diff: easy, rel: {nx500-alarms#interface-alarms/nx-alm-2041-interface-link-down: 2, TSG:connectivity/link-down: 1}}
+- {id: q002, q: "NX-ALM-1003 what does it mean", cat: alarm, form: id, diff: easy, rel: {nx500-alarms#hardware-alarms/nx-alm-1003-chassis-over-temperature: 2}}
+- {id: q003, q: "alarm 3012 raised on edge router", cat: alarm, form: id, diff: medium, rel: {nx500-alarms#routing-alarms/nx-alm-3012-bgp-maximum-prefix-exceeded: 2, nx500-bgp#troubleshooting-bgp/session-stuck-in-active-or-idle: 1, nx500-bgp#configuring-peers/ebgp-neighbor: 1}}
+- {id: q004, q: "NX-ALM-2044 action", cat: alarm, form: id, diff: easy, rel: {nx500-alarms#interface-alarms/nx-alm-2044-optical-receive-power-low: 2, nx500-optics#digital-optical-monitoring/interpreting-receive-power: 1, nx500-optics#fibre-hygiene/cleaning-connectors: 1}}
+- {id: q005, q: "NX-ALM-4004", cat: alarm, form: id, diff: easy, rel: {nx500-alarms#system-alarms/nx-alm-4004-ntp-synchronization-lost: 2, nx500-syslog#system-messages/ntp-4-unsync: 1}}
+- {id: q006, q: "NX-ALM-5002 standby config differs", cat: alarm, form: id, diff: easy, rel: {nx500-alarms#high-availability-alarms/nx-alm-5002-configuration-not-synchronized: 2, nx500-ha#supervisor-redundancy/stateful-switchover: 1}}
+- {id: q007, q: "NX-ALM-2042 flap dampening", cat: alarm, form: id, diff: easy, rel: {nx500-alarms#interface-alarms/nx-alm-2042-interface-flapping: 2, nx500-syslog#interface-messages/link-3-updown: 1}}
+- {id: q008, q: "what is alarm 4003", cat: alarm, form: id, diff: medium, rel: {nx500-alarms#system-alarms/nx-alm-4003-configuration-commit-failed: 2}}
+- {id: q009, q: "NX-ALM-1001 PSU", cat: alarm, form: id, diff: easy, acr: true, rel: {nx500-alarms#hardware-alarms/nx-alm-1001-power-supply-failure: 2}}
+- {id: q010, q: "NX-ALM-3020 forwarding table", cat: alarm, form: id, diff: easy, rel: {nx500-alarms#routing-alarms/nx-alm-3020-routing-table-near-capacity: 2}}
+# ------------------------------------------------------------------ alarms (natural language)
+- {id: q011, q: "router says a power supply has failed, is it still redundant?", cat: alarm, form: nl, diff: easy, rel: {nx500-alarms#hardware-alarms/nx-alm-1001-power-supply-failure: 2}}
+- {id: q012, q: "fan tray alarm, can I hot swap it", cat: alarm, form: nl, diff: easy, rel: {nx500-alarms#hardware-alarms/nx-alm-1002-fan-tray-failure: 2}}
+- {id: q013, q: "the chassis is overheating and line cards are powering off", cat: alarm, form: nl, diff: medium, rel: {nx500-alarms#hardware-alarms/nx-alm-1003-chassis-over-temperature: 2}}
+- {id: q014, q: "alarm for third-party optic not on qualified list", cat: alarm, form: nl, diff: easy, rel: {nx500-alarms#interface-alarms/nx-alm-2045-transceiver-unsupported: 2}}
+- {id: q015, q: "certificate about to expire warning on the router", cat: alarm, form: nl, diff: easy, rel: {nx500-alarms#system-alarms/nx-alm-4005-certificate-expiring: 2}}
+- {id: q016, q: "which alarm fires when control plane CPU stays above 85 percent", cat: alarm, form: nl, diff: easy, acr: true, rel: {nx500-alarms#system-alarms/nx-alm-4001-cpu-utilization-high: 2, nx500-security#control-plane-policing/protecting-the-cpu: 1}}
+- {id: q017, q: "low free memory alarm, what should I check", cat: alarm, form: nl, diff: medium, rel: {nx500-alarms#system-alarms/nx-alm-4002-memory-utilization-high: 2, nx500-syslog#system-messages/sys-2-mallocfail: 1}}
+- {id: q018, q: "how do I list currently active alarms", cat: alarm, form: nl, diff: medium, rel: {nx500-alarms#using-this-reference: 2}}
+- {id: q019, q: "line card stopped responding to the supervisor", cat: alarm, form: nl, diff: easy, rel: {nx500-alarms#hardware-alarms/nx-alm-1004-line-card-removed: 2}}
+- {id: q020, q: "VRRP keeps switching between master and backup", cat: alarm, form: nl, diff: medium, acr: true, rel: {nx500-alarms#high-availability-alarms/nx-alm-5001-vrrp-state-change: 2, nx500-ha#troubleshooting-vrrp/frequent-master-changes: 2}}
+# ------------------------------------------------------------------ error / syslog messages
+- {id: q021, q: "%OSPF-4-MTU_MISMATCH", cat: error_message, form: id, diff: easy, acr: true, rel: {nx500-syslog#routing-protocol-messages/ospf-4-mtu-mismatch: 2, nx500-ospf#ospf-concepts/neighbor-states: 1, nx500-ospf#troubleshooting-ospf/neighbor-not-forming: 1}}
+- {id: q022, q: "%SYS-2-MALLOCFAIL", cat: error_message, form: id, diff: easy, rel: {nx500-syslog#system-messages/sys-2-mallocfail: 2, nx500-alarms#system-alarms/nx-alm-4002-memory-utilization-high: 1}}
+- {id: q023, q: "BGP notification 4/0 hold time expired", cat: error_message, form: id, diff: medium, acr: true, rel: {nx500-syslog#routing-protocol-messages/bgp-3-notification: 2, nx500-bgp#configuring-peers/hold-and-keepalive-timers: 1, nx500-alarms#routing-alarms/nx-alm-3011-bgp-session-down: 1}}
+- {id: q024, q: "%IPSEC-3-REPLAY replay check failed", cat: error_message, form: id, diff: easy, acr: true, rel: {nx500-syslog#security-messages/ipsec-3-replay: 2}}
+- {id: q025, q: "Nbr stuck in EXSTART", cat: error_message, form: id, diff: medium, rel: {nx500-syslog#routing-protocol-messages/ospf-4-mtu-mismatch: 2, nx500-ospf#ospf-concepts/neighbor-states: 2}}
+- {id: q026, q: "Excessive FCS errors on interface", cat: error_message, form: id, diff: medium, acr: true, rel: {nx500-syslog#interface-messages/eth-3-rx-fcs-err: 2, TSG:packet-loss/crc-errors: 1, nx500-alarms#interface-alarms/nx-alm-2043-high-crc-error-rate: 1}}
+- {id: q027, q: "%SYS-3-CPUHOG task ran for 2500 ms", cat: error_message, form: id, diff: easy, rel: {nx500-syslog#system-messages/sys-3-cpuhog: 2}}
+- {id: q028, q: "Rx power below threshold log message", cat: error_message, form: nl, diff: medium, rel: {nx500-syslog#interface-messages/optic-4-rx-power-low: 2, nx500-alarms#interface-alarms/nx-alm-2044-optical-receive-power-low: 1, nx500-optics#digital-optical-monitoring/interpreting-receive-power: 1}}
+- {id: q029, q: "log says duplex mismatch discovered, local full remote half", cat: error_message, form: nl, diff: easy, rel: {nx500-syslog#interface-messages/eth-4-duplex-mismatch: 2, TSG:packet-loss/duplex-mismatch: 1}}
+- {id: q030, q: "OSPF neighbor down dead timer expired", cat: error_message, form: nl, diff: medium, acr: true, rel: {nx500-syslog#routing-protocol-messages/ospf-5-adjchg: 2, nx500-alarms#routing-alarms/nx-alm-3010-ospf-neighbor-down: 1}}
+- {id: q031, q: "many SSH authentication failed messages from one address", cat: error_message, form: nl, diff: medium, acr: true, rel: {nx500-syslog#security-messages/ssh-4-auth-failed: 2, nx500-security#management-plane-protection/restricting-ssh-access: 1}}
+- {id: q032, q: "too many ACL deny log messages increasing CPU", cat: error_message, form: nl, diff: medium, acr: true, rel: {nx500-syslog#security-messages/sec-6-acl-deny: 2}}
+- {id: q033, q: "who changed the configuration audit log message", cat: error_message, form: nl, diff: hard, rel: {nx500-syslog#system-messages/sys-5-config-i: 2, nx500-security#management-plane-protection/aaa-with-tacacs: 1}}
+- {id: q034, q: "what do the severity numbers in syslog messages mean", cat: error_message, form: nl, diff: medium, rel: {nx500-syslog#message-format: 2}}
+- {id: q035, q: "OSPF authentication failure from neighbor", cat: error_message, form: nl, diff: easy, acr: true, rel: {nx500-syslog#routing-protocol-messages/ospf-4-auth-fail: 2, nx500-ospf#basic-configuration/authentication: 2}}
+# ------------------------------------------------------------------ troubleshooting
+- {id: q036, q: "What can cause intermittent packet loss?", cat: troubleshooting, form: nl, diff: easy, rel: {TSG:packet-loss/intermittent-packet-loss: 2, TSG:packet-loss/crc-errors: 1, TSG:packet-loss/duplex-mismatch: 1, TSG:packet-loss/output-drops-and-congestion: 1, nx500-tsg-v2.0#packet-loss/microbursts: 1}}
+- {id: q037, q: "throughput fine at low load but collapses when busy, late collisions on the port", cat: troubleshooting, form: nl, diff: hard, rel: {TSG:packet-loss/duplex-mismatch: 2}}
+- {id: q038, q: "small pings work but large file transfers stall over the tunnel", cat: troubleshooting, form: nl, diff: hard, rel: {TSG:mtu-problems/path-mtu-and-fragmentation: 2, nx500-vpn#troubleshooting-vpns/tunnel-up-but-no-traffic: 2}}
+- {id: q039, q: "interface is admin up but operationally down", cat: troubleshooting, form: nl, diff: medium, rel: {TSG:connectivity/link-down: 2, nx500-alarms#interface-alarms/nx-alm-2041-interface-link-down: 1}}
+- {id: q040, q: "incomplete ARP entries for hosts", cat: troubleshooting, form: nl, diff: easy, acr: true, rel: {TSG:connectivity/arp-resolution-failures: 2}}
+- {id: q041, q: "one traceroute hop shows high latency but later hops are fine", cat: troubleshooting, form: nl, diff: medium, rel: {TSG:latency-and-jitter/high-latency: 2}}
+- {id: q042, q: "voice calls choppy, how to reduce jitter", cat: troubleshooting, form: nl, diff: medium, rel: {TSG:latency-and-jitter/jitter-for-voice-traffic: 2, nx500-qos#qos-concepts/classification-and-marking: 1, nx500-qos#configuring-qos/defining-a-policy: 1}}
+- {id: q043, q: "output drops increasing on WAN interface", cat: troubleshooting, form: nl, diff: easy, acr: true, rel: {TSG:packet-loss/output-drops-and-congestion: 2, nx500-qos#verifying-qos/queue-statistics: 1}}
+- {id: q044, q: "fiber link has lots of CRC errors", cat: troubleshooting, form: nl, diff: medium, acr: true, rel: {TSG:packet-loss/crc-errors: 2, nx500-alarms#interface-alarms/nx-alm-2043-high-crc-error-rate: 2, nx500-optics#fibre-hygiene/cleaning-connectors: 1}}
+- {id: q045, q: "packet loss is invisible in five minute SNMP averages", cat: troubleshooting, form: nl, diff: hard, acr: true, rel: {nx500-tsg-v2.0#packet-loss/microbursts: 2, nx500-monitoring#streaming-telemetry/gnmi-subscriptions: 2}}
+- {id: q046, q: "hosts cannot reach a remote subnet although the link is up", cat: troubleshooting, form: nl, diff: medium, rel: {TSG:connectivity/no-route-to-destination: 2}}
+- {id: q047, q: "what should I attach when opening a support case", cat: troubleshooting, form: nl, diff: easy, rel: {TSG:collecting-diagnostics/support-bundle: 2}}
+- {id: q048, q: "how should I approach diagnosing a network fault, which layer first", cat: troubleshooting, form: nl, diff: medium, rel: {TSG:troubleshooting-methodology/isolate-the-layer: 2, TSG:overview: 1, TSG:troubleshooting-methodology/define-the-symptom: 1}}
+- {id: q049, q: "web pages only partially load through the VPN", cat: troubleshooting, form: nl, diff: hard, acr: true, rel: {TSG:mtu-problems/path-mtu-and-fragmentation: 2, nx500-vpn#troubleshooting-vpns/tunnel-up-but-no-traffic: 2}}
+- {id: q050, q: "both routers think they are the VRRP master", cat: troubleshooting, form: nl, diff: easy, acr: true, rel: {nx500-ha#troubleshooting-vrrp/both-routers-are-master: 2}}
+- {id: q051, q: "OSPF neighbor never shows up", cat: troubleshooting, form: nl, diff: medium, acr: true, rel: {nx500-ospf#troubleshooting-ospf/neighbor-not-forming: 2}}
+- {id: q052, q: "BGP session stuck in Active state", cat: troubleshooting, form: nl, diff: easy, acr: true, rel: {nx500-bgp#troubleshooting-bgp/session-stuck-in-active-or-idle: 2}}
+- {id: q053, q: "clients get 169.254 addresses", cat: troubleshooting, form: nl, diff: medium, rel: {nx500-dhcp-dns#troubleshooting-dhcp/clients-receive-apipa-addresses: 2}}
+- {id: q054, q: "users can ping IP addresses but names do not resolve", cat: troubleshooting, form: nl, diff: medium, rel: {nx500-dhcp-dns#dns-proxy/name-resolution-failures: 2}}
+- {id: q055, q: "IPsec tunnel will not come up NO_PROPOSAL_CHOSEN", cat: troubleshooting, form: id, diff: easy, acr: true, rel: {nx500-vpn#troubleshooting-vpns/tunnel-does-not-establish: 2}}
+- {id: q056, q: "host in a VLAN cannot reach its default gateway", cat: troubleshooting, form: nl, diff: medium, acr: true, rel: {nx300-vlan#troubleshooting-vlans/host-cannot-reach-its-gateway: 2}}
+- {id: q057, q: "two broadcast domains merged across a trunk", cat: troubleshooting, form: nl, diff: hard, rel: {nx300-vlan#troubleshooting-vlans/native-vlan-mismatch: 2}}
+- {id: q058, q: "OSPF adjacency is full but some routes are missing", cat: troubleshooting, form: nl, diff: medium, acr: true, rel: {nx500-ospf#troubleshooting-ospf/missing-ospf-routes: 2}}
+- {id: q059, q: "BGP prefix is not being advertised to the peer", cat: troubleshooting, form: nl, diff: easy, acr: true, rel: {nx500-bgp#troubleshooting-bgp/prefixes-not-advertised: 2}}
+- {id: q060, q: "DHCP pool ran out of addresses on guest network", cat: troubleshooting, form: nl, diff: easy, acr: true, rel: {nx500-dhcp-dns#troubleshooting-dhcp/pool-exhaustion: 2}}
+- {id: q061, q: "IPsec SA is up but traffic does not pass", cat: troubleshooting, form: nl, diff: medium, acr: true, rel: {nx500-vpn#troubleshooting-vpns/tunnel-up-but-no-traffic: 2}}
+- {id: q062, q: "router not booting after firmware upgrade", cat: troubleshooting, form: nl, diff: medium, rel: {nx500-upgrade#rollback/upgrade-failure-recovery: 2, nx500-upgrade#rollback/reverting-to-the-previous-image: 1}}
+- {id: q063, q: "traffic forced over a slow path because of an unplanned root bridge", cat: troubleshooting, form: nl, diff: hard, rel: {nx300-vlan#troubleshooting-vlans/spanning-tree-blocking: 2}}
+- {id: q064, q: "light levels too high on a short link with a long-reach optic", cat: troubleshooting, form: nl, diff: hard, rel: {nx500-optics#digital-optical-monitoring/interpreting-receive-power: 2}}
+# ------------------------------------------------------------------ configuration
+- {id: q065, q: "configure OSPF hello and dead interval", cat: configuration, form: nl, diff: easy, acr: true, rel: {nx500-ospf#basic-configuration/timers: 2}}
+- {id: q066, q: "ip ospf hello-interval", cat: configuration, form: id, diff: easy, acr: true, rel: {nx500-ospf#basic-configuration/timers: 2}}
+- {id: q067, q: "set up an eBGP peer with a maximum-prefix limit", cat: configuration, form: nl, diff: easy, acr: true, rel: {nx500-bgp#configuring-peers/ebgp-neighbor: 2, nx500-alarms#routing-alarms/nx-alm-3012-bgp-maximum-prefix-exceeded: 1}}
+- {id: q068, q: "configure a trunk port with a restricted allowed VLAN list", cat: configuration, form: nl, diff: easy, acr: true, rel: {nx300-vlan#configuring-vlans/configuring-a-trunk: 2}}
+- {id: q069, q: "VRRP interface tracking decrement", cat: configuration, form: nl, diff: easy, acr: true, rel: {nx500-ha#first-hop-redundancy/interface-tracking: 2, nx500-ha#first-hop-redundancy/configuring-vrrp: 2}}
+- {id: q070, q: "priority queue for voice with DSCP EF policy map", cat: configuration, form: nl, diff: medium, acr: true, rel: {nx500-qos#configuring-qos/defining-a-policy: 2, nx500-qos#qos-concepts/classification-and-marking: 1}}
+- {id: q071, q: "SNMPv3 authPriv user configuration", cat: configuration, form: nl, diff: easy, acr: true, rel: {nx500-monitoring#snmp/snmpv3-configuration: 2}}
+- {id: q072, q: "ip helper-address", cat: configuration, form: id, diff: easy, rel: {nx500-dhcp-dns#dhcp-server/dhcp-relay: 2, nx500-dhcp-dns#troubleshooting-dhcp/clients-receive-apipa-addresses: 1}}
+- {id: q073, q: "ip tcp adjust-mss 1360", cat: configuration, form: id, diff: easy, acr: true, rel: {TSG:mtu-problems/path-mtu-and-fragmentation: 2, nx500-vpn#configuring-a-tunnel/ikev2-proposal-and-profile: 2}}
+- {id: q074, q: "restrict SSH to management prefixes and block repeated logins", cat: configuration, form: nl, diff: easy, acr: true, rel: {nx500-security#management-plane-protection/restricting-ssh-access: 2}}
+- {id: q075, q: "create a DHCP pool and exclude gateway addresses", cat: configuration, form: nl, diff: easy, acr: true, rel: {nx500-dhcp-dns#dhcp-server/configuring-a-dhcp-pool: 2}}
+- {id: q076, q: "IKEv2 proposal aes-gcm-256", cat: configuration, form: id, diff: easy, acr: true, rel: {nx500-vpn#configuring-a-tunnel/ikev2-proposal-and-profile: 2, nx500-vpn#ipsec-concepts/ikev2-and-security-associations: 1}}
+- {id: q077, q: "stop iBGP needing a full mesh", cat: configuration, form: nl, diff: medium, acr: true, rel: {nx500-bgp#configuring-peers/ibgp-and-route-reflectors: 2}}
+- {id: q078, q: "send logs to remote servers with correct timestamps", cat: configuration, form: nl, diff: medium, rel: {nx500-monitoring#syslog/remote-logging: 2, nx500-syslog#message-format: 1}}
+- {id: q079, q: "apply an access list inbound on the WAN interface without locking myself out", cat: configuration, form: nl, diff: medium, rel: {nx500-security#access-control-lists/applying-an-acl: 2}}
+- {id: q080, q: "uRPF strict or loose mode for multihomed links", cat: configuration, form: nl, diff: medium, acr: true, rel: {nx500-security#unicast-reverse-path-forwarding/anti-spoofing-with-urpf: 2}}
+# ------------------------------------------------------------------ procedures
+- {id: q081, q: "steps to upgrade firmware on a standalone router", cat: procedure, form: nl, diff: easy, rel: {nx500-upgrade#upgrade-steps/standalone-router: 2, nx500-upgrade#before-you-begin/prerequisites: 1}}
+- {id: q082, q: "upgrade an HA pair with minimal downtime", cat: procedure, form: nl, diff: medium, acr: true, rel: {nx500-upgrade#upgrade-steps/high-availability-pair: 2}}
+- {id: q083, q: "roll back to the previous software image", cat: procedure, form: nl, diff: easy, rel: {nx500-upgrade#rollback/reverting-to-the-previous-image: 2}}
+- {id: q084, q: "verify image checksum before installing", cat: procedure, form: nl, diff: easy, rel: {nx500-upgrade#before-you-begin/verifying-the-image: 2}}
+- {id: q085, q: "how much free space do I need before an upgrade", cat: procedure, form: nl, diff: medium, rel: {nx500-upgrade#before-you-begin/prerequisites: 2}}
+- {id: q086, q: "how to clean fiber connectors safely", cat: procedure, form: nl, diff: medium, rel: {nx500-optics#fibre-hygiene/cleaning-connectors: 2}}
+- {id: q087, q: "calculate an optical link budget with splices and connectors", cat: procedure, form: nl, diff: easy, rel: {nx500-optics#fibre-hygiene/calculating-a-link-budget: 2}}
+- {id: q088, q: "boot from USB recovery image", cat: procedure, form: nl, diff: easy, acr: true, rel: {nx500-upgrade#rollback/upgrade-failure-recovery: 2}}
+# ------------------------------------------------------------------ concepts
+- {id: q089, q: "how does BGP choose the best path", cat: concept, form: nl, diff: easy, acr: true, rel: {nx500-bgp#bgp-concepts/best-path-selection: 2}}
+- {id: q090, q: "difference between policing and shaping", cat: concept, form: nl, diff: easy, rel: {nx500-qos#qos-concepts/policing-versus-shaping: 2}}
+- {id: q091, q: "why are OSPF networks split into areas", cat: concept, form: nl, diff: easy, acr: true, rel: {nx500-ospf#ospf-concepts/areas-and-the-backbone: 2}}
+- {id: q092, q: "what does a rising laser bias current indicate", cat: concept, form: nl, diff: easy, rel: {nx500-optics#digital-optical-monitoring/laser-bias-current: 2}}
+- {id: q093, q: "SNMP polling versus streaming telemetry", cat: concept, form: nl, diff: easy, acr: true, rel: {nx500-monitoring#streaming-telemetry/choosing-between-snmp-and-telemetry: 2, nx500-monitoring#streaming-telemetry/gnmi-subscriptions: 1}}
+- {id: q094, q: "why use WRED instead of tail drop", cat: concept, form: nl, diff: medium, acr: true, rel: {nx500-qos#configuring-qos/weighted-random-early-detection: 2}}
+- {id: q095, q: "what is the implicit deny at the end of an access list", cat: concept, form: nl, diff: easy, rel: {nx500-security#access-control-lists/acl-processing-order: 2}}
+- {id: q096, q: "which transceiver for 100G over single-mode fibre", cat: concept, form: nl, diff: medium, rel: {nx500-optics#transceiver-types/sfp-sfp28-and-qsfp28: 2}}
+- {id: q097, q: "why protect the router CPU from traffic addressed to it", cat: concept, form: nl, diff: medium, acr: true, rel: {nx500-security#control-plane-policing/protecting-the-cpu: 2}}
+- {id: q098, q: "what does dead peer detection do", cat: concept, form: nl, diff: easy, rel: {nx500-vpn#troubleshooting-vpns/dead-peer-detection: 2}}
+- {id: q099, q: "is it normal for OSPF routers on a LAN to stay in 2-Way", cat: concept, form: nl, diff: medium, acr: true, rel: {nx500-ospf#ospf-concepts/neighbor-states: 2}}
+- {id: q100, q: "access port versus trunk port", cat: concept, form: nl, diff: easy, rel: {nx300-vlan#vlan-fundamentals/access-and-trunk-ports: 2}}
+# ------------------------------------------------------------------ version-filtered queries
+- {id: q101, q: "which command shows interface error counters", cat: troubleshooting, form: nl, diff: medium, filters: {version: "1.2"}, rel: {TSG:packet-loss/intermittent-packet-loss: 2}}
+- {id: q102, q: "which command shows interface error counters", cat: troubleshooting, form: nl, diff: medium, filters: {version: "2.0"}, rel: {TSG:packet-loss/intermittent-packet-loss: 2}}
+- {id: q103, q: "show interfaces statistics buffer-peak", cat: troubleshooting, form: id, diff: easy, rel: {nx500-tsg-v2.0#packet-loss/microbursts: 2}}
+- {id: q104, q: "show interface brief admin state", cat: troubleshooting, form: id, diff: medium, filters: {version: "1.2"}, rel: {TSG:connectivity/link-down: 2}}
+- {id: q105, q: "duplex mismatch symptoms", cat: troubleshooting, form: nl, diff: easy, filters: {product: nx500}, rel: {TSG:packet-loss/duplex-mismatch: 2, nx500-syslog#interface-messages/eth-4-duplex-mismatch: 1}}
+- {id: q106, q: "BPDU guard on access ports", cat: configuration, form: nl, diff: easy, acr: true, filters: {product: nx300}, rel: {nx300-vlan#troubleshooting-vlans/spanning-tree-blocking: 2}}
+# ------------------------------------------------------------------ multi-part
+- {id: q107, q: "what causes CRC errors and how do I fix a duplex mismatch", cat: troubleshooting, form: nl, diff: hard, acr: true, rel: {TSG:packet-loss/crc-errors: 2, TSG:packet-loss/duplex-mismatch: 2}}
+- {id: q108, q: "how do I verify the upgrade image and what if the router does not boot afterwards", cat: procedure, form: nl, diff: hard, rel: {nx500-upgrade#before-you-begin/verifying-the-image: 2, nx500-upgrade#rollback/upgrade-failure-recovery: 2}}
+- {id: q109, q: "configure VRRP preemption; why would both routers be master", cat: configuration, form: nl, diff: hard, acr: true, rel: {nx500-ha#first-hop-redundancy/configuring-vrrp: 2, nx500-ha#troubleshooting-vrrp/both-routers-are-master: 2}}
+- {id: q110, q: "how to read DOM values and what receive power is acceptable for 10G LR", cat: concept, form: nl, diff: hard, acr: true, rel: {nx500-optics#digital-optical-monitoring/reading-dom-values: 2, nx500-optics#digital-optical-monitoring/interpreting-receive-power: 2}}

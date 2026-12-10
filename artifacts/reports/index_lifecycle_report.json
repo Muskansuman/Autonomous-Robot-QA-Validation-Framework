@@ -1,0 +1,263 @@
+{
+  "run_at": "2026-12-10T19:29:25+0530",
+  "cases": [
+    {
+      "case": "initial build",
+      "passed": true,
+      "documents": 15,
+      "seconds": 1.69,
+      "stats": {
+        "active_documents": 15,
+        "active_chunks": 137,
+        "vector_points": 137
+      }
+    },
+    {
+      "case": "new document added",
+      "passed": true,
+      "job": "job-962ead320274",
+      "top_hit": [
+        "nx500-lldp:using-lldp/viewing-neighbors:chunk-001"
+      ],
+      "verification": {
+        "ok": true,
+        "vector_count": 1,
+        "chunk_store_count": 1,
+        "expected": 1,
+        "sample_retrieval_ok": true
+      }
+    },
+    {
+      "case": "unchanged document reprocessed is skipped",
+      "passed": true,
+      "job": "job-043ea31bb473"
+    },
+    {
+      "case": "duplicate ingestion event is idempotent",
+      "passed": true
+    },
+    {
+      "case": "existing document changed (controlled replacement)",
+      "passed": true,
+      "chunks_before": 6,
+      "chunks_after": 7,
+      "stale_text_retrievable": false,
+      "new_text_retrievable": true,
+      "orphan_chunk_rows": 0,
+      "vector_points_for_doc": 7
+    },
+    {
+      "case": "older version arriving after newer is rejected",
+      "passed": true,
+      "error": "stale_version: incoming updated_at 2026-02-15 < indexed 2026-05-01"
+    },
+    {
+      "case": "corrupt/truncated source is rejected without index changes",
+      "passed": true,
+      "error": "parse_failed: FileDataError: Failed to open file '/tmp/rp-lifecycle-1wnhipio/data/sample_docs/corrupt_upload.pdf' as type pdf."
+    },
+    {
+      "case": "empty / near-empty document is rejected",
+      "passed": true,
+      "error": "quality_check_failed: near_empty: only 5 characters extracted"
+    },
+    {
+      "case": "unsupported file type is rejected",
+      "passed": true,
+      "error": "unsupported_format: .docx"
+    },
+    {
+      "case": "duplicate content under a different document_id is rejected",
+      "passed": true,
+      "error": "quality_check_failed: duplicate_content: identical content already indexed under another document_id"
+    },
+    {
+      "case": "embedding service fails: rolled back, previous version still served",
+      "passed": true,
+      "error": "injected failure at stage 'embed'",
+      "previous_version_retrievable": true,
+      "vector_points_for_doc": 6
+    },
+    {
+      "case": "index write fails after vector upsert: rolled back, previous version still served",
+      "passed": true,
+      "error": "injected failure at stage 'chunk_store'",
+      "previous_version_retrievable": true,
+      "vector_points_for_doc": 6
+    },
+    {
+      "case": "failure just before activation: rolled back, previous version still served",
+      "passed": true,
+      "error": "injected failure at stage 'activate'",
+      "previous_version_retrievable": true,
+      "vector_points_for_doc": 6
+    },
+    {
+      "case": "retry after partial failure succeeds",
+      "passed": true,
+      "job": "job-4d113dfd1551"
+    },
+    {
+      "case": "garbage-collection failure: orphans invisible, cleaned by gc_orphans",
+      "passed": true,
+      "orphans_after_failure": 6,
+      "gc": {
+        "orphan_chunk_rows_removed": 6
+      }
+    },
+    {
+      "case": "document removed and verified non-retrievable",
+      "passed": true,
+      "verification": {
+        "job_id": "job-9e419d57b639",
+        "document_id": "nx500-lldp",
+        "status": "deleted",
+        "chunk_rows_removed": 1,
+        "verified_not_retrievable": true
+      },
+      "tombstone_fields_retained": [
+        "document_id",
+        "product",
+        "version",
+        "document_type",
+        "updated_at",
+        "content_hash",
+        "status",
+        "indexed_at"
+      ]
+    },
+    {
+      "case": "deleting an already-deleted document is a no-op",
+      "passed": true
+    },
+    {
+      "case": "concurrent retrieval during 8 updates: no errors, no mixed versions",
+      "passed": true,
+      "reader_queries": 200,
+      "errors": [],
+      "mixed_version_results": 0
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "final_index_stats": {
+    "index_version": "7ee54a92daa8",
+    "encoder": "lsa-v1:d136:14243db7",
+    "chunker": "structure-v1",
+    "active_documents": 15,
+    "deleted_documents": 1,
+    "active_chunks": 138,
+    "orphan_chunk_rows": 0,
+    "vector_points": 138,
+    "keyword_index_size": 138,
+    "duplicate_chunk_texts": 12,
+    "jobs": {
+      "failed": 3,
+      "rejected": 5,
+      "skipped_unchanged": 3,
+      "succeeded": 28
+    },
+    "last_successful_ingestion_unix": 1796911165.626777,
+    "seconds_since_last_ingestion": 0.0,
+    "newest_source_updated_at": "2026-06-17",
+    "vector_keyword_consistent": true
+  },
+  "recent_events": [
+    {
+      "id": 35,
+      "ts": 1796911165.6271567,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 34,
+      "ts": 1796911165.5170362,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 33,
+      "ts": 1796911165.3872304,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 32,
+      "ts": 1796911165.2901287,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 31,
+      "ts": 1796911165.1686885,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 30,
+      "ts": 1796911164.9702592,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 29,
+      "ts": 1796911164.8344562,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 28,
+      "ts": 1796911164.7393901,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 27,
+      "ts": 1796911164.6281555,
+      "kind": "delete",
+      "document_id": "nx500-lldp",
+      "outcome": "deleted",
+      "details_json": "{\"chunk_rows_removed\": 1, \"verified_not_retrievable\": true}"
+    },
+    {
+      "id": 26,
+      "ts": 1796911164.5652266,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 25,
+      "ts": 1796911164.5385158,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "updated",
+      "details_json": "{\"chunks\": 6}"
+    },
+    {
+      "id": 24,
+      "ts": 1796911164.5048718,
+      "kind": "ingest",
+      "document_id": "nx500-ha",
+      "outcome": "failed_rolled_back",
+      "details_json": "{\"stage_error\": \"injected failure at stage 'activate'\"}"
+    }
+  ]
+}
